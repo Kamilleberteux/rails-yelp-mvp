@@ -1,0 +1,13 @@
+<div class="container">
+  <h1>Restaurants</h1>
+  <%= link_to new_restaurant_path do %>
+    <button>New restaurant</button>
+  <% end %>
+    <% @restaurants.each do |r| %>
+      <div class="m-2 border">
+        <h2><%= link_to r.name, restaurant_path(r.id) %></h2>
+        <p>Adress : <%= r.address %> - Phone Number : <%= r.phone_number %></p>
+        <p>Category : <%= r.category %></p>
+      </div>
+    <% end %>
+</div>

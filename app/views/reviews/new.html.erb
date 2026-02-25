@@ -1,0 +1,7 @@
+<h1>New review for <%= @restaurant.name %></h1>
+
+<%= simple_form_for [@restaurant, @review] do |f| %>
+<%= f.input :content %>
+<%= f.input :rate %>
+<%= f.button :submit, class:"btn btn-success" %>
+<% end %>

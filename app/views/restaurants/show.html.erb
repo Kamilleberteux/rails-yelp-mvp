@@ -1,0 +1,28 @@
+<div class="container">
+  <div class="d-flex justify-content-between">
+    <h1><%= @restaurant.name %></h1>
+    <%= link_to restaurant_path(@restaurant), data:{turbo_method: :delete, turbo_confirm: "Are you sure?"} do %>
+          <button class="btn btn-success m-2">Delete</button>
+    <% end %>
+  </div>
+      <div class="m-2 border rounded">
+        <p>Adress : <%= @restaurant.address %></p>
+        <p>Phone Number : <%= @restaurant.phone_number %></p>
+        <p>Category : <%= @restaurant.category %></p>
+        <div class="d-flex justify-content-between">
+          <%= link_to edit_restaurant_path do %>
+            <button class="btn btn-success m-5">Edit</button>
+          <% end %>
+          <%= link_to new_restaurant_review_path(@restaurant) do %>
+            <button class="btn btn-warning m-5">Add a review</button>
+          <% end %>
+        </div>
+      </div>
+        <% @restaurant.reviews.each do |review| %>
+          <div class="m-2 border rounded d-flex justify-content-between row">
+              <p class="col-3">Reviews: <%= review.content %></p>
+              <p class="m-2 col-3"> Rate :<%= review.rate %></p>
+              <%= link_to "🚮", review_path(review), data:{turbo_method: :delete, turbo_confirm: "Are you sure?"}, class:"col-3" %>
+          </div>
+        <% end %>
+</div>
